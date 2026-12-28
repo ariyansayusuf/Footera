@@ -1,0 +1,23 @@
+name: temp-bundle-v7
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/temp-bundle-v7.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release assets and commit
+        run: |
+          curl -L -o bundle-v7.zip https://github.com/ariyansayusuf/Footera/releases/download/temp-bundle-v7-upload/bundle-v7.zip
+          curl -L -o manifest.json https://github.com/ariyansayusuf/Footera/releases/download/temp-bundle-v7-upload/manifest.json
+          ls -lh bundle-v7.zip manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bundle-v7.zip manifest.json
+          git commit -m "Add bundle-v7.zip and update manifest.json"
+          git push
